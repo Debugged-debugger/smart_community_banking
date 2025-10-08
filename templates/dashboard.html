@@ -1,0 +1,20 @@
+<!doctype html><title>Dashboard</title>
+<h2>Dashboard - {{ user['name'] }}</h2>
+<p>Balance: R{{ '%.2f'|format(user['balance']) }}</p>
+<form method="post" action="/create_account">
+Top up (demo): <input name="amount"/><button>Top up</button>
+</form>
+<h3>Transfer Money</h3>
+<form method="post" action="/transfer">
+Receiver Email: <input name="receiver"/><br/>
+Amount: <input name="amount"/><br/>
+Note: <input name="note"/><br/>
+<button type="submit">Send</button>
+</form>
+<h3>Transactions</h3>
+<ul>
+{% for t in txns %}
+<li>{{ t['created_at'] }} - {{ t['sender_name'] or 'SYSTEM' }} -> {{ t['receiver_name'] or 'SYSTEM' }} : R{{ '%.2f'|format(t['amount']) }} {{ t['note'] }}</li>
+{% endfor %}
+</ul>
+<a href="/logout">Logout</a>
